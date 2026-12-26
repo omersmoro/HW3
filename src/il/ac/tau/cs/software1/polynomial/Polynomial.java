@@ -77,8 +77,15 @@ public class Polynomial {
 	 * @post: this polynomial and the given polynomial are not changed
 	 */
 	public Polynomial adds(Polynomial polynomial) {
-		// TODO (Question 3): implement
-		return null;
+		int maxDegree = Math.max(this.getDegree(), polynomial.getDegree());
+
+		double[] result = new double[maxDegree + 1];
+
+		for (int i = 0; i < result.length; i++) {
+			result[i] = this.getCoefficient(i) + polynomial.getCoefficient(i);
+		}
+
+		return new Polynomial(result);
 	}
 
 	/*
@@ -87,16 +94,26 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial multiply(double a) {
-		// TODO (Question 3): implement
-		return null;
+		double[] result = new double[coefficients.length];
+
+		for (int i = 0; i < coefficients.length; i++) {
+			result[i] = coefficients[i] * a;
+		}
+
+		return new Polynomial(result);
 	}
 
 	/*
 	 * Returns the value of this polynomial for the given x.
 	 */
 	public double computePolynomial(double x) {
-		// TODO (Question 4): implement
-		return 0.0;
+		double result = 0.0;
+
+		for (int i = 0; i < coefficients.length; i++) {
+			result += coefficients[i] * Math.pow(x, i);
+		}
+
+		return result;
 	}
 
 	/*
@@ -107,8 +124,19 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial getFirstDerivation() {
-		// TODO (Question 5): implement
-		return null;
+		int degree = getDegree();
+
+		if (degree == 0) {
+			return new Polynomial();
+		}
+
+		double[] result = new double[degree];
+
+		for (int i = 1; i <= degree; i++) {
+			result[i - 1] = i * coefficients[i];
+		}
+
+		return new Polynomial(result);
 	}
 
 	/*
@@ -117,7 +145,10 @@ public class Polynomial {
 	 * is 0, and the value of the second derivative at x is not 0.
 	 */
 	public boolean isExtrema(double x) {
-		// TODO (Question 6): implement
-		return false;
-	}
+		Polynomial first = this.getFirstDerivation();
+		Polynomial second = first.getFirstDerivation();
+
+		return first.computePolynomial(x) == 0
+			&& second.computePolynomial(x) != 0;
+		}
 }
