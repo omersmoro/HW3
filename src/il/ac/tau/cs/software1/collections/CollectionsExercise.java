@@ -1,8 +1,12 @@
 package il.ac.tau.cs.software1.collections;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 
 public class CollectionsExercise {
 
@@ -11,8 +15,37 @@ public class CollectionsExercise {
 	 * @post: the given list and the maps in it are not changed
 	 */
 	public static Map<Character, Integer> processDicts(List<Map<Character, Set<String>>> mapsList) { // Question 14
-		// TODO: implement
-		return null;
+		Map<Character, Map<String, Integer>> counts = new HashMap<>();
+
+		for (Map<Character, Set<String>> dict : mapsList) {
+			for (Character c : dict.keySet()) {
+
+				if (!counts.containsKey(c)) {
+					counts.put(c, new HashMap<>());
+				}
+
+				Map<String, Integer> wordCounts = counts.get(c);
+
+				for (String word : dict.get(c)) {
+					wordCounts.put(word,
+							wordCounts.getOrDefault(word, 0) + 1);
+				}
+			}
+		}
+
+		Map<Character, Integer> result = new HashMap<>();
+
+		for (Character c : counts.keySet()) {
+			int max = 0;
+
+			for (Integer count : counts.get(c).values()) {
+				max = Math.max(max, count);
+			}
+
+			result.put(c, max);
+		}
+
+		return result;
 	}
 
 	/*
@@ -21,7 +54,9 @@ public class CollectionsExercise {
 	 * @post: lst is not changed
 	 */
 	public static List<Integer> weirdSort(List<Integer> lst, int p) { // Question 15
-		// TODO: implement
-		return null;
+		Comparator<Integer> comparator = (a, b) -> Double.compare(Math.cos(a % p), Math.cos(b % p));
+		List<Integer> result = new ArrayList<>(lst);
+		Collections.sort(result, comparator);
+    	return result;
 	}
 }
